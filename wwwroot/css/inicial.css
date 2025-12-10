@@ -1,0 +1,633 @@
+/* ---- RESET BÁSICO E CONFIGURAÇÕES GLOBAIS ---- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-purple: #8C52E5;
+    --light-purple: #E8D5F5;
+    --background-color: #F8F7FC;
+    --card-background: #FFFFFF;
+    --text-dark: #333333;
+    --text-light: #888;
+    --text-white: #FFFFFF;
+    --border-color: #EFEFEF;
+    --font-family: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-dark);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ---- LAYOUT PRINCIPAL COM CSS GRID ---- */
+.painel-container {
+    display: grid;
+    grid-template-columns: 260px 1fr 320px;
+    min-height: 100vh;
+    gap: 20px;
+}
+
+/* ---- COLUNA DA ESQUERDA (NAVEGAÇÃO) ---- */
+.barra-lateral-esquerda {
+    background-color: var(--card-background);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.barra-lateral-esquerda .logotipo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary-purple);
+    margin-bottom: 40px;
+}
+
+.barra-lateral-esquerda .logotipo i {
+    font-size: 2rem;
+}
+
+.barra-lateral-esquerda .menu-navegacao ul li a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 500;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.barra-lateral-esquerda .menu-navegacao ul li.ativo a,
+.barra-lateral-esquerda .menu-navegacao ul li a:hover {
+    background-color: var(--primary-purple);
+    color: var(--text-white);
+}
+
+.barra-lateral-esquerda .rodape-barra-lateral {
+    margin-top: auto;
+}
+
+.barra-lateral-esquerda .rodape-barra-lateral ul li a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+/* ---- CONTEÚDO PRINCIPAL (CENTRO) ---- */
+.conteudo-principal {
+    padding: 25px 20px;
+    overflow-y: auto;
+}
+
+.cabecalho-principal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.cabecalho-principal .barra-pesquisa {
+    display: flex;
+    align-items: center;
+    background-color: var(--card-background);
+    padding: 10px 20px;
+    border-radius: 12px;
+    flex-grow: 1;
+    max-width: 400px;
+}
+
+.cabecalho-principal .barra-pesquisa input {
+    border: none;
+    outline: none;
+    margin-left: 10px;
+    font-size: 1rem;
+    background: transparent;
+    width: 100%;
+}
+
+.cabecalho-principal .icones-cabecalho {
+    display: flex;
+    gap: 20px;
+    font-size: 1.5rem;
+    color: var(--text-light);
+}
+
+.banner-destaque {
+    background-color: var(--light-purple);
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.banner-destaque h2 {
+    font-size: 2rem;
+    max-width: 60%;
+    margin-bottom: 20px;
+}
+
+.banner-destaque .botao-principal {
+    background-color: var(--card-background);
+    color: var(--text-dark);
+    border: none;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.banner-destaque .botao-principal:hover {
+    transform: scale(1.05);
+}
+
+.cabecalho-secao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.cabecalho-secao h3 {
+    font-size: 1.5rem;
+}
+
+.cabecalho-secao .botao-ver-tudo {
+    background-color: var(--light-purple);
+    color: var(--primary-purple);
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.acesso-rapido .grade-cartoes {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.acesso-rapido .item-cartao {
+    background-color: var(--card-background);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.acesso-rapido .item-cartao:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.acesso-rapido .item-cartao.cartao-ativo {
+    background-color: var(--primary-purple);
+    color: var(--text-white);
+}
+
+.acesso-rapido .item-cartao i {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.outras-unidades {
+    margin-top: 30px;
+}
+
+.outras-unidades .espaco-mapa {
+    width: 100%;
+    height: 200px;
+    background-color: var(--border-color);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+}
+
+
+/* ---- COLUNA DA DIREITA (INFORMAÇÕES) ---- */
+.barra-lateral-direita {
+    background-color: var(--card-background);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.secao-perfil {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.secao-perfil img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.secao-perfil .info-perfil span {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.secao-agenda .datas-agenda {
+    display: flex;
+    gap: 15px;
+}
+
+.secao-agenda .cartao-data {
+    background-color: var(--primary-purple);
+    color: var(--text-white);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    flex-grow: 1;
+}
+
+.secao-agenda .cartao-data strong {
+    font-size: 2.2rem;
+    display: block;
+    line-height: 1;
+}
+
+.atividades-disponiveis ul {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.atividades-disponiveis .item-atividade {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.atividades-disponiveis .item-atividade.destacado {
+    background-color: var(--light-purple);
+}
+
+.atividades-disponiveis .fundo-icone {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background-color: var(--card-background);
+}
+
+.atividades-disponiveis .fundo-icone i {
+    color: var(--primary-purple);
+}
+
+.secao-mensagem .preview-mensagem {
+    background-color: var(--light-purple);
+    padding: 15px;
+    border-radius: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.secao-mensagem img {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    align-self: flex-start;
+}
+
+.secao-mensagem .cabecalho-mensagem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+.secao-mensagem .cabecalho-mensagem span i {
+    font-size: 0.5rem;
+    color: #52E588;
+}
+
+/* ---- ESTILOS DA TELA DE CARREGAMENTO (SPLASH SCREEN) ---- */
+#splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--primary-purple);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    flex-direction: column;
+    color: var(--text-white);
+    transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+    opacity: 1;
+    visibility: visible;
+}
+
+#splash-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#splash-screen .splash-content {
+    text-align: center;
+}
+
+#splash-screen .splash-content i {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+#splash-screen .splash-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+.loader {
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid var(--text-white);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ======================================================= */
+/* ESTILOS RESPONSIVOS PARA CELULARES (Telas até 600px) */
+/* ======================================================= */
+@media (max-width: 600px) {
+
+    /* --- AJUSTES GERAIS --- */
+    body {
+        font-size: 14px; /* Opcional: Diminuir um pouco a fonte base */
+    }
+
+    /* --- Esconder Menus Laterais (Exemplo) --- */
+    /* Você pode ajustar isso se quiser um menu diferente no mobile */
+    .barra-lateral-esquerda,
+    .barra-lateral-direita {
+        display: none; /* Esconde as barras laterais */
+    }
+
+    /* --- Ajustar Container Principal --- */
+    .painel-container {
+        display: block; /* Tira o display grid/flex, faz o conteúdo ocupar tudo */
+    }
+
+    /* --- Ajustar Conteúdo Principal --- */
+    .conteudo-principal {
+        width: 100%; /* Ocupa toda a largura */
+        padding: 10px; /* Reduz o espaçamento interno */
+        margin: 0; /* Remove margens laterais, se houver */
+        box-sizing: border-box; /* Garante que padding não estoure a largura */
+    }
+
+    /* --- Ajustar Cabeçalho (se houver) --- */
+    .cabecalho-principal {
+        /* Talvez precise ajustar itens do cabeçalho aqui */
+        padding: 10px;
+    }
+    .barra-pesquisa input {
+        width: 150px; /* Exemplo: diminuir barra de pesquisa */
+    }
+
+    /* --- Ajustar Formulários (Ex: automacao.html, arquivo.html) --- */
+    #formularioCadastro, 
+    #listaDeArquivos {
+        margin: 10px; /* Reduz margens externas */
+        padding: 15px; /* Reduz padding interno */
+    }
+    #formularioCadastro h2,
+    #listaDeArquivos h2 {
+        font-size: 1.5em; /* Diminui título */
+    }
+    #formularioCadastro button,
+    #listaDeArquivos button,
+    .item-lista-arquivo a.btn-detalhes {
+        padding: 10px 15px; /* Diminui tamanho dos botões */
+        font-size: 14px;
+    }
+    #qrcode, #qrcodeDetalhes {
+        /* Ajustar tamanho do QR Code se necessário */
+        width: 100px !important; 
+        height: 100px !important;
+        min-width: 100px;
+        min-height: 100px;
+    }
+    #qrcode img, #qrcodeDetalhes img,
+    #qrcode canvas, #qrcodeDetalhes canvas {
+        /* Força a imagem/canvas do QR Code a respeitar o tamanho */
+         width: 100px !important;
+         height: 100px !important;
+    }
+
+
+    /* --- Ajustar Lista (listar.html) --- */
+    .item-lista-arquivo {
+        flex-direction: column; /* Coloca info e botão um embaixo do outro */
+        align-items: flex-start; /* Alinha no começo */
+        padding: 10px;
+    }
+    .item-lista-arquivo .item-link {
+        margin-top: 10px; /* Espaço entre info e botão */
+    }
+
+    /* --- Ajustar Abas (automacao.html, listar.html) --- */
+    .abas-container {
+        margin: 10px 10px 0 10px;
+    }
+    .abas-container button {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    /* --- Adicione mais ajustes conforme necessário --- */
+    /* Ex: .grade-cartoes (da inicial.html) */
+    .grade-cartoes {
+        grid-template-columns: 1fr 1fr; /* 2 colunas no celular? */
+        gap: 10px; /* Diminui espaço */
+    }
+    .item-cartao span {
+        font-size: 12px;
+    }
+    
+    /* Ex: Página de Configurações */
+    .settings-container {
+        flex-direction: column; /* Menu de config em cima, conteúdo embaixo */
+    }
+    .settings-menu {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    .settings-content {
+        width: 100%;
+    }
+    .profile-section {
+        flex-direction: column-reverse; /* Detalhes em cima, foto embaixo */
+        align-items: center;
+    }
+    .profile-pic-area {
+        margin-bottom: 15px;
+    }
+
+}
+
+/* ======================================================= */
+/* ESTILOS DO CHATBOT DATALIA                             */
+/* ======================================================= */
+
+.chat-janela {
+    background-color: #1e1e2d; /* Fundo escuro */
+    border: 1px solid #444;
+    border-radius: 8px;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    overflow: hidden; 
+}
+
+.chat-cabecalho {
+    background-color: #2a2a3a;
+    padding: 10px 15px;
+    font-weight: bold;
+    color: #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #444;
+}
+
+#fecharChatBtn {
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 24px; /* Aumentar um pouco */
+    line-height: 1; /* Alinhar melhor o 'X' */
+    cursor: pointer;
+    padding: 0 5px; /* Adicionar área de clique */
+}
+#fecharChatBtn:hover {
+    color: #fff;
+}
+
+.chat-corpo {
+    height: 250px; /* Altura da área de mensagens */
+    overflow-y: auto; /* Barra de rolagem se precisar */
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Espaço entre mensagens */
+}
+
+/* Estilo básico das mensagens */
+.mensagem {
+    padding: 8px 12px;
+    border-radius: 15px;
+    max-width: 80%;
+    word-wrap: break-word; /* Quebra palavras longas */
+    font-size: 14px; /* Ajustar tamanho da fonte */
+    line-height: 1.4;
+}
+
+/* Mensagem da IA (Esquerda) */
+.mensagem.ia {
+    background-color: #3a3a4a;
+    color: #eee;
+    border-bottom-left-radius: 5px; /* Ajustar raio */
+    align-self: flex-start;
+}
+
+/* Mensagem do Usuário (Direita) */
+.mensagem.usuario {
+    background-color: #6f42c1; /* Roxo */
+    color: #fff;
+    border-bottom-right-radius: 5px; /* Ajustar raio */
+    align-self: flex-end;
+}
+
+.chat-input {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #444;
+    background-color: #2a2a3a;
+}
+
+#chatInput {
+    flex-grow: 1; 
+    padding: 8px 12px; /* Aumentar padding */
+    border: 1px solid #444;
+    background-color: #1e1e2d;
+    color: #eee;
+    border-radius: 20px;
+    margin-right: 8px; /* Aumentar margem */
+    font-size: 14px;
+}
+#chatInput:focus { /* Estilo quando digita */
+    outline: none;
+    border-color: #6f42c1;
+}
+
+
+#enviarChatBtn {
+    background-color: #6f42c1;
+    color: white;
+    border: none;
+    border-radius: 50%; /* Botão redondo */
+    width: 38px; /* Aumentar um pouco */
+    height: 38px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; /* Impede que o botão encolha */
+    transition: background-color 0.2s;
+}
+#enviarChatBtn:hover {
+    background-color: #5a37a0;
+}
+#enviarChatBtn:disabled { /* Estilo quando está carregando */
+    background-color: #555;
+    cursor: default;
+}
+
+/* Animação de carregamento (opcional) */
+.mensagem.ia.loading::after {
+    content: '...';
+    display: inline-block;
+    animation: typing 1s infinite;
+}
+@keyframes typing {
+    0% { content: '.'; }
+    33% { content: '..'; }
+    66% { content: '...'; }
+}

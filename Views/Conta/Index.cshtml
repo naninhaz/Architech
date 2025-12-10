@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Minha Conta";
+}
+<link rel="stylesheet" href="~/css/configuracoes.css">
+
+<div class="painel-container-interno" style="padding: 30px;">
+
+    <h2 style="color: white; border-bottom: 2px solid #6f42c1; padding-bottom: 15px; margin-bottom: 30px;">
+        <i class="fa-solid fa-user-circle"></i> Minha Conta
+    </h2>
+
+    <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+
+        <div style="flex: 1; min-width: 300px; background-color: #2a2a3a; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+            <img src="https://avatars.githubusercontent.com/u/178439100?s=400&v=4" alt="Foto" style="width: 120px; height: 120px; border-radius: 50%; border: 4px solid #6f42c1; margin-bottom: 20px;">
+            <h3 style="color: white;">Vitor Da Silva</h3>
+            <p style="color: #ccc;">Jovem Aprendiz / Desenvolvedor</p>
+            <span style="background-color: #6f42c1; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">Plano Pro</span>
+        </div>
+
+        <div style="flex: 2; min-width: 300px; background-color: #2a2a3a; padding: 30px; border-radius: 15px;">
+            <h4 style="color: #8C52E5; margin-bottom: 20px;">Detalhes de Acesso</h4>
+
+            <div style="margin-bottom: 20px;">
+                <label style="color: #888; display: block; font-size: 0.9rem;">E-mail de Cadastro</label>
+                <div style="color: white; font-size: 1.1rem; border-bottom: 1px solid #444; padding-bottom: 10px;">vitor.silva@exemplo.com</div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="color: #888; display: block; font-size: 0.9rem;">Função no Sistema</label>
+                <div style="color: white; font-size: 1.1rem; border-bottom: 1px solid #444; padding-bottom: 10px;">Administrador de Arquivo</div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="color: #888; display: block; font-size: 0.9rem;">Membro desde</label>
+                <div style="color: white; font-size: 1.1rem; border-bottom: 1px solid #444; padding-bottom: 10px;">Fevereiro 2025</div>
+            </div>
+
+            <button class="btn-save" style="background-color: #333; border: 1px solid #666; margin-right: 10px;">Alterar Senha</button>
+            <a asp-controller="Configuracoes" asp-action="Index" class="btn-save">Editar Perfil</a>
+        </div>
+    </div>
+</div>

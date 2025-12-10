@@ -1,8 +1,68 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Início";
+
+    // LÓGICA C# PARA A SAUDAÇÃO (Substitui o JavaScript)
+    var hora = DateTime.Now.Hour;
+    string saudacao;
+    if (hora >= 5 && hora < 12) { saudacao = "Bom dia"; }
+    else if (hora >= 12 && hora < 18) { saudacao = "Boa tarde"; }
+    else { saudacao = "Boa noite"; }
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="banner-destaque" style="background-color: #E8D5F5; padding: 40px; border-radius: 20px; margin-bottom: 30px;">
+    <h2 style="font-size: 2rem; color: #333; margin-bottom: 20px; max-width: 80%;">
+        @saudacao, Arquivista! Veja algumas das atualizações do nosso acervo enquanto você esteve fora...
+    </h2>
+    <button class="botao-principal" style="background-color: white; color: #333; border: none; padding: 12px 25px; font-size: 1rem; font-weight: 600; border-radius: 10px; cursor: pointer; transition: transform 0.2s;">
+        Saiba mais
+    </button>
+</section>
+
+<section class="acesso-rapido">
+    <div class="cabecalho-secao" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 style="font-size: 1.5rem; color: #333;">Acesso rápido</h3>
+        <a href="#" class="botao-ver-tudo" style="background-color: #E8D5F5; color: #8C52E5; padding: 8px 15px; border-radius: 8px; font-weight: 500; text-decoration: none;">ver tudo</a>
+    </div>
+
+    <div class="grade-cartoes" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px;">
+
+        <a asp-controller="Arquivos" asp-action="Index" style="text-decoration: none;">
+            <div class="item-cartao" style="background-color: #8C52E5; color: white; padding: 20px; border-radius: 15px; text-align: center; cursor: pointer; transition: transform 0.3s;">
+                <i class="fa-solid fa-building-columns" style="font-size: 2rem; display: block; margin-bottom: 15px;"></i>
+                <span>O arquivo</span>
+            </div>
+        </a>
+
+        <div class="item-cartao" style="background-color: white; padding: 20px; border-radius: 15px; text-align: center; cursor: pointer; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+            <i class="fa-solid fa-user-tie" style="font-size: 2rem; display: block; margin-bottom: 15px; color: #333;"></i>
+            <span style="color: #333;">A arquivista</span>
+        </div>
+
+        <div class="item-cartao" style="background-color: white; padding: 20px; border-radius: 15px; text-align: center; cursor: pointer; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+            <i class="fa-solid fa-calendar-days" style="font-size: 2rem; display: block; margin-bottom: 15px; color: #333;"></i>
+            <span style="color: #333;">Visitas agendadas</span>
+        </div>
+
+        <a asp-controller="Monitor" asp-action="Index" style="text-decoration: none;">
+            <div class="item-cartao" style="background-color: white; padding: 20px; border-radius: 15px; text-align: center; cursor: pointer; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                <i class="fa-solid fa-temperature-half" style="font-size: 2rem; display: block; margin-bottom: 15px; color: #333;"></i>
+                <span style="color: #333;">Monitoramento</span>
+            </div>
+        </a>
+
+        <div class="item-cartao" style="background-color: white; padding: 20px; border-radius: 15px; text-align: center; cursor: pointer; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+            <i class="fa-solid fa-lock" style="font-size: 2rem; display: block; margin-bottom: 15px; color: #333;"></i>
+            <span style="color: #333;">Segurança</span>
+        </div>
+    </div>
+</section>
+
+<section class="outras-unidades" style="margin-top: 30px;">
+    <div class="cabecalho-secao" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 style="font-size: 1.5rem; color: #333;">Outras unidades de arquivo</h3>
+        <a href="#" class="botao-ver-tudo" style="background-color: #E8D5F5; color: #8C52E5; padding: 8px 15px; border-radius: 8px; font-weight: 500; text-decoration: none;">ver tudo</a>
+    </div>
+    <div class="espaco-mapa" style="width: 100%; height: 200px; background-color: #EFEFEF; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #888;">
+        <p><i class="fa-solid fa-map-location-dot"></i> Mapa das unidades (Em breve)</p>
+    </div>
+</section>

@@ -1,0 +1,42 @@
+﻿@model IEnumerable<ARCHITECH.Models.MonitorViewModel>
+@{
+    ViewData["Title"] = "Monitoramento";
+}
+
+<link rel="stylesheet" href="~/css/automacao.css">
+
+<div class="painel-container-interno" style="padding: 20px;">
+
+    <h2 style="color: white; border-bottom: 2px solid #6f42c1; padding-bottom: 10px;">
+        <i class="fa-solid fa-temperature-half"></i> Monitoramento do Acervo
+    </h2>
+    <p style="font-size: 14px; color: #b0b0b0; margin-bottom: 20px;">
+        Leitura em tempo real dos sensores instalados nas salas de arquivo.
+    </p>
+
+    <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: start;">
+
+        @foreach (var sensor in Model)
+        {
+            <div style="flex: 1; min-width: 300px; max-width: 400px; text-align: center; padding: 40px; background-color: #1e1e2d; border-radius: 8px; border: 1px solid #333; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+
+                <h3 style="color: #aaa; font-size: 1.2rem; margin-bottom: 15px;">@sensor.NomeSala</h3>
+
+                <h1 style="font-size: 5rem; color: @sensor.CorStatus; margin: 0; font-weight: bold;">
+                    @sensor.Temperatura.ToString("F1")
+                </h1>
+                <span style="color: @sensor.CorStatus; font-size: 2rem;">°C</span>
+
+                <div style="margin-top: 20px; padding: 10px; background-color: rgba(255,255,255,0.05); border-radius: 5px;">
+                    <p style="margin: 0; color: #aaa;">Status Atual</p>
+                    <strong style="color: @sensor.CorStatus; font-size: 1.1rem;">@sensor.Status</strong>
+                </div>
+
+                <p style="font-size: 0.8rem; color: #666; margin-top: 15px;">
+                    Última leitura: @sensor.UltimaLeitura.ToShortTimeString()
+                </p>
+            </div>
+        }
+
+    </div>
+</div>

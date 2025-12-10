@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "Configurações";
+}
+<link rel="stylesheet" href="~/css/configuracoes.css">
+
+<div class="settings-container">
+    <aside class="settings-menu">
+        <ul>
+            <li class="active"><a href="#"><i class="fa-solid fa-user"></i> Perfil público</a></li>
+            <li><a href="#"><i class="fa-solid fa-key"></i> Conta</a></li>
+            <li><a href="#"><i class="fa-solid fa-palette"></i> Aparência</a></li>
+            <li><a href="#"><i class="fa-solid fa-bell"></i> Notificações</a></li>
+            <li><a href="#"><i class="fa-solid fa-shield-halved"></i> Segurança</a></li>
+        </ul>
+    </aside>
+
+    <div class="settings-content">
+        <section id="perfil-publico">
+            <h2>Perfil público</h2>
+            <div class="profile-section">
+                <div class="profile-details">
+                    <div class="form-group">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" value="Vitor Da Silva" class="form-control">
+                        <p class="helper-text">Seu nome pode aparecer no Architech onde você contribui.</p>
+                    </div>
+                </div>
+                <div class="profile-pic-area">
+                    <label>Foto de perfil</label>
+                    <img src="https://avatars.githubusercontent.com/u/178439100?s=400&v=4" alt="Foto Minha">
+                    <button class="btn-edit">Editar</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail público</label>
+                <input type="email" id="email" value="vitor.silva@exemplo.com" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="bio">Biografia</label>
+                <textarea id="bio" rows="3" class="form-control">Arquivista na Architech, especialista em digitalização.</textarea>
+            </div>
+
+            <button class="btn-save">Salvar alterações</button>
+        </section>
+    </div>
+</div>

@@ -1,47 +1,154 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - architech</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] - ARCHITECH</title>
+
+    <link rel="stylesheet" href="~/css/inicial.css">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/architech.styles.css" asp-append-version="true" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+
+    <div class="painel-container" id="main-content">
+
+        <aside class="barra-lateral-esquerda">
+            <div class="logotipo">
+                <i class="fa-solid fa-layer-group"></i>
+                <h1>ARCHITECH</h1>
+            </div>
+            <nav class="menu-navegacao">
+                <ul>
+                    <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" ? "ativo" : "")">
+                        <a asp-controller="Home" asp-action="Index"><i class="fa-solid fa-house"></i> Início</a>
+                    </li>
+
+                    <li class="@(ViewContext.RouteData.Values["Action"]?.ToString() == "Relatorio" ? "ativo" : "")">
+                        <a asp-controller="Geral" asp-action="Relatorio"><i class="fa-solid fa-chart-pie"></i> Relatório de gestão</a>
+                    </li>
+
+                    <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Arquivos" ? "ativo" : "")">
+                        <a asp-controller="Arquivos" asp-action="Index"><i class="fa-solid fa-robot"></i> Automação de documentos</a>
+                    </li>
+
+                    <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Monitor" ? "ativo" : "")">
+                        <a asp-controller="Monitor" asp-action="Index"><i class="fa-solid fa-temperature-half"></i> Monitoramento</a>
+                    </li>
+
+                    <li class="@(ViewContext.RouteData.Values["Action"]?.ToString() == "Mensagem" ? "ativo" : "")">
+                        <a asp-controller="Geral" asp-action="Mensagem"><i class="fa-solid fa-message"></i> Mensagem</a>
+                    </li>
+                    <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Seguranca" ? "ativo" : "")">
+                        <a asp-controller="Seguranca" asp-action="Index">
+                            <i class="fa-solid fa-shield-halved"></i> Segurança e Compliance
+                        </a>
+                    </li>
+
+                    <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Configuracoes" ? "ativo" : "")">
+                        <a asp-controller="Configuracoes" asp-action="Index"><i class="fa-solid fa-gear"></i> Configuração</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="rodape-barra-lateral">
+                <ul>
+                    <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Conta" ? "ativo" : "")">
+                        <a asp-controller="Conta" asp-action="Index">
+                            <i class="fa-solid fa-user"></i> Conta
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-right-from-bracket"></i> Sair
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-circle-question"></i> Ajuda
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="conteudo-principal">
+            <header class="cabecalho-principal">
+                <form asp-controller="Arquivos" asp-action="Index" method="get" class="barra-pesquisa" style="display:flex; width:100%;">
+                    <button type="submit" style="border:none; background:transparent; cursor:pointer;">
+                        <i class="fa-solid fa-search"></i>
+                    </button>
+                    <input type="text" name="termoBusca" placeholder="Pesquisar arquivo..." style="border:none; background:transparent; flex-grow:1; margin-left:10px; outline:none;">
+                </form>
+                <div class="icones-cabecalho">
+                    <i class="fa-solid fa-sliders"></i>
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+            </header>
+
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">architech</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
+                @RenderBody()
+            </div>
+        </main>
+
+        <aside class="barra-lateral-direita">
+            <div class="secao-perfil">
+                <img src="https://avatars.githubusercontent.com/u/178439100?s=400&u=9b5e3c5b1fdcc3794f31dc3385b9bc8d8a16c681&v=4" alt="Foto de Perfil" style="width:50px; height:50px; border-radius:50%;">
+                <div class="info-perfil">
+                    <h4>Vitor Da Silva</h4>
+                    <span>Arquivista</span>
                 </div>
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+
+            <section class="secao-agenda">
+                <div class="cabecalho-secao" style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                    <h4>Agenda</h4>
+                    <i class="fa-solid fa-ellipsis" style="color: #aaa;"></i>
+                </div>
+                <div class="datas-agenda" style="display: flex; gap: 10px;">
+                    <div class="cartao-data" style="background-color: #8C52E5; color: white; padding: 15px; border-radius: 15px; text-align: center; flex: 1;">
+                        <span style="font-size: 0.8rem;">2024</span><br>
+                        <strong style="font-size: 1.5rem;">20</strong><br>
+                        <span style="font-size: 0.8rem;">Julho</span>
+                    </div>
+                    <div class="cartao-data" style="background-color: #8C52E5; color: white; padding: 15px; border-radius: 15px; text-align: center; flex: 1;">
+                        <span style="font-size: 0.8rem;">2025</span><br>
+                        <strong style="font-size: 1.5rem;">18</strong><br>
+                        <span style="font-size: 0.8rem;">Agosto</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="atividades-disponiveis" style="margin-top: 20px;">
+                <div class="cabecalho-secao" style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                    <h4>Atividades disponíveis</h4>
+                    <i class="fa-solid fa-ellipsis" style="color: #aaa;"></i>
+                </div>
+                <ul style="list-style: none; padding: 0;">
+                    <li class="item-atividade destacado" style="display: flex; gap: 10px; align-items: center; background-color: #E8D5F5; padding: 10px; border-radius: 10px; margin-bottom: 10px;">
+                        <div class="fundo-icone" style="background-color: white; padding: 10px; border-radius: 8px; color: #8C52E5;"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="info-atividade">
+                            <strong style="display: block; font-size: 0.9rem;">Curso de Restauração</strong>
+                            <span style="font-size: 0.8rem; color: #666;">Profa Dra Alice Duha</span>
+                        </div>
+                    </li>
+                    <li class="item-atividade" style="display: flex; gap: 10px; align-items: center; padding: 10px; margin-bottom: 10px;">
+                        <div class="fundo-icone" style="background-color: white; padding: 10px; border-radius: 8px; color: #8C52E5;"><i class="fa-solid fa-landmark"></i></div>
+                        <div class="info-atividade">
+                            <strong style="display: block; font-size: 0.9rem;">Conhecendo o Arquivo</strong>
+                            <span style="font-size: 0.8rem; color: #666;">Arq. Louise Anunciação</span>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+        </aside>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2025 - architech - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

@@ -1,0 +1,322 @@
+* {
+    font-family: 'Poppins', sans-serif;
+}
+#formularioCadastro {
+    background-color: #9d43da; /* Um fundo escuro, mas um pouco mais claro que o principal */
+    color: #ffffff;
+    padding: 25px;
+    margin: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Título do formulário */
+#formularioCadastro h2 {
+     font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+    font-size: 30px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #6f42c1; /* Linha com a cor roxa do seu tema */
+    padding-bottom: 5px;
+}
+
+/* Parágrafo de descrição */
+#formularioCadastro p {
+     font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+/* Divs que agrupam os labels e inputs */
+#formularioCadastro > div {
+    margin-bottom: 15px;
+}
+
+/* Labels (Nome do Arquivo, Localização, etc) */
+#formularioCadastro label {
+     font-family: 'Poppins', sans-serif;
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #050505;
+}
+
+/* Estilo para os campos de texto e o select */
+#formularioCadastro input[type="text"],
+#formularioCadastro select {
+     font-family: 'Poppins', sans-serif;
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    background-color: white; /* Fundo do input mais escuro */
+    color: #000000;
+    border: 1px solid #444;
+    border-radius: 5px;
+    box-sizing: border-box; /* Isso previne que o padding quebre o layout */
+}
+
+/* Estilo para o campo de upload de arquivo */
+#formularioCadastro input[type="file"] {
+    color: #b0b0b0;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* Botão principal de Salvar */
+#btnSalvarArquivo {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #6f42c1; /* A cor roxa principal do seu tema */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Efeito de hover (passar o mouse) no botão */
+#btnSalvarArquivo:hover {
+    background-color: #5a2abb; /* Um tom de roxo mais escuro */
+}
+
+/* Onde o QR Code vai aparecer */
+#qrcode {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #ffffff; /* Fundo branco é ESSENCIAL para o QR code ser lido */
+    border-radius: 5px;
+    display: inline-block; /* Para se ajustar ao tamanho do QR code */
+    min-width: 150px; /* Garante que o box apareça */
+    min-height: 150px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+/* ======================================================= */
+/* ESTILOS DAS ABAS DE NAVEGAÇÃO          */
+/* ======================================================= */
+
+.abas-container {
+    margin: 20px 20px 0 20px;
+    padding-left: 10px;
+    border-bottom: 2px solid #6f42c1; /* Linha roxa */
+}
+
+.abas-container a {
+    text-decoration: none;
+}
+
+/* Estilo base dos botões/abas */
+.abas-container button {
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    border-radius: 5px 5px 0 0;
+    margin-bottom: -2px; /* Faz "colar" na borda */
+}
+
+/* Botão ATIVO (Roxo) */
+.abas-container .aba-ativa {
+    background-color: #6f42c1;
+    color: white;
+}
+
+/* Botão INATIVO (Cinza/Escuro) */
+.abas-container .aba-inativa {
+    background-color: #333;
+    color: #aaa;
+    transition: background-color 0.2s;
+}
+
+.abas-container .aba-inativa:hover {
+    background-color: #444;
+    color: #fff;
+}
+
+/* Conteúdo que fica abaixo das abas */
+.abas-conteudo {
+    /* Remove a borda de cima para "colar" nas abas */
+    margin-top: 0 !important; 
+    border-radius: 0 8px 8px 8px !important;
+}
+
+/* CSS para a página de LISTAGEM (que vamos usar depois) */
+#listaDeArquivos {
+    background-color: #2a2a3a;
+    color: #f0f0f0;
+    padding: 25px;
+    margin: 0 20px 20px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+#listaDeArquivos h2 {
+    color: #ffffff;
+    border-bottom: 2px solid #6f42c1;
+    padding-bottom: 5px;
+}
+
+
+/* ======================================================= */
+/* ESTILOS DA LISTAGEM DE ARQUIVOS (listar.html)  */
+/* ======================================================= */
+
+/* O item individual da lista */
+.item-lista-arquivo {
+    display: flex; /* Coloca as infos de um lado, o botão do outro */
+    justify-content: space-between; /* Espaço entre eles */
+    align-items: center;
+    background-color: #333;
+    padding: 15px 20px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    border-left: 5px solid #6f42c1; /* Detalhe roxo */
+}
+
+/* Div da esquerda (Nome e Local) */
+.item-lista-arquivo .item-info {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.item-lista-arquivo .item-info strong {
+    color: #ccc;
+}
+
+/* Div da direita (Botão) */
+.item-lista-arquivo .item-link a.btn-detalhes {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #6f42c1;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.item-lista-arquivo .item-link a.btn-detalhes:hover {
+    background-color: #5a37a0; /* Roxo mais escuro */
+}
+
+/* ======================================================= */
+/* ESTILOS RESPONSIVOS PARA CELULARES (Telas até 600px) */
+/* ======================================================= */
+@media (max-width: 600px) {
+
+    /* --- AJUSTES GERAIS --- */
+    body {
+        font-size: 14px; /* Opcional: Diminuir um pouco a fonte base */
+    }
+
+    /* --- Esconder Menus Laterais (Exemplo) --- */
+    /* Você pode ajustar isso se quiser um menu diferente no mobile */
+    .barra-lateral-esquerda,
+    .barra-lateral-direita {
+        display: none; /* Esconde as barras laterais */
+    }
+
+    /* --- Ajustar Container Principal --- */
+    .painel-container {
+        display: block; /* Tira o display grid/flex, faz o conteúdo ocupar tudo */
+    }
+
+    /* --- Ajustar Conteúdo Principal --- */
+    .conteudo-principal {
+        width: 100%; /* Ocupa toda a largura */
+        padding: 10px; /* Reduz o espaçamento interno */
+        margin: 0; /* Remove margens laterais, se houver */
+        box-sizing: border-box; /* Garante que padding não estoure a largura */
+    }
+
+    /* --- Ajustar Cabeçalho (se houver) --- */
+    .cabecalho-principal {
+        /* Talvez precise ajustar itens do cabeçalho aqui */
+        padding: 10px;
+    }
+    .barra-pesquisa input {
+        width: 150px; /* Exemplo: diminuir barra de pesquisa */
+    }
+
+    /* --- Ajustar Formulários (Ex: automacao.html, arquivo.html) --- */
+    #formularioCadastro, 
+    #listaDeArquivos {
+        margin: 10px; /* Reduz margens externas */
+        padding: 15px; /* Reduz padding interno */
+    }
+    #formularioCadastro h2,
+    #listaDeArquivos h2 {
+        font-size: 1.5em; /* Diminui título */
+    }
+    #formularioCadastro button,
+    #listaDeArquivos button,
+    .item-lista-arquivo a.btn-detalhes {
+        padding: 10px 15px; /* Diminui tamanho dos botões */
+        font-size: 14px;
+    }
+    #qrcode, #qrcodeDetalhes {
+        /* Ajustar tamanho do QR Code se necessário */
+        width: 100px !important; 
+        height: 100px !important;
+        min-width: 100px;
+        min-height: 100px;
+    }
+    #qrcode img, #qrcodeDetalhes img,
+    #qrcode canvas, #qrcodeDetalhes canvas {
+        /* Força a imagem/canvas do QR Code a respeitar o tamanho */
+         width: 100px !important;
+         height: 100px !important;
+    }
+
+
+    /* --- Ajustar Lista (listar.html) --- */
+    .item-lista-arquivo {
+        flex-direction: column; /* Coloca info e botão um embaixo do outro */
+        align-items: flex-start; /* Alinha no começo */
+        padding: 10px;
+    }
+    .item-lista-arquivo .item-link {
+        margin-top: 10px; /* Espaço entre info e botão */
+    }
+
+    /* --- Ajustar Abas (automacao.html, listar.html) --- */
+    .abas-container {
+        margin: 10px 10px 0 10px;
+    }
+    .abas-container button {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    /* --- Adicione mais ajustes conforme necessário --- */
+    /* Ex: .grade-cartoes (da inicial.html) */
+    .grade-cartoes {
+        grid-template-columns: 1fr 1fr; /* 2 colunas no celular? */
+        gap: 10px; /* Diminui espaço */
+    }
+    .item-cartao span {
+        font-size: 12px;
+    }
+    
+    /* Ex: Página de Configurações */
+    .settings-container {
+        flex-direction: column; /* Menu de config em cima, conteúdo embaixo */
+    }
+    .settings-menu {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    .settings-content {
+        width: 100%;
+    }
+    .profile-section {
+        flex-direction: column-reverse; /* Detalhes em cima, foto embaixo */
+        align-items: center;
+    }
+    .profile-pic-area {
+        margin-bottom: 15px;
+    }
+
+}

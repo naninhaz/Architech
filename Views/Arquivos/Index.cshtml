@@ -1,0 +1,56 @@
+﻿@model IEnumerable<ARCHITECH.Models.ArquivoViewModel>
+@{
+    ViewData["Title"] = "Arquivos Cadastrados";
+}
+
+<link rel="stylesheet" href="~/css/automacao.css">
+
+<div class="painel-container-interno" style="padding: 20px;">
+
+    <div class="abas-container" style="border-bottom: 2px solid #6f42c1; padding-bottom: 10px; padding-left: 10px;">
+        <a asp-action="Create" style="text-decoration: none;">
+            <button class="aba-inativa" type="button" style="padding: 10px 20px; background: #333; color: #aaa; border: none; cursor: pointer; border-radius: 5px 5px 0 0; font-weight: bold; font-size: 15px; margin-bottom: -2px;">
+                + Adicionar Novo Arquivo
+            </button>
+        </a>
+
+        <button class="aba-ativa" style="padding: 10px 20px; background: #6f42c1; color: white; border: none; cursor: pointer; border-radius: 5px 5px 0 0; font-weight: bold; font-size: 15px; margin-bottom: -2px;">
+            Ver Arquivos Cadastrados
+        </button>
+    </div>
+
+    <div id="listaDeArquivos" class="abas-conteudo" style="background-color: #2a2a3a; color:#f0f0f0; padding: 25px; border-radius: 0 8px 8px 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);">
+        <h2>Lista de Arquivos Físicos</h2>
+        <p style="font-size: 14px; color: #b0b0b0; margin-bottom: 20px;">Abaixo estão os arquivos registrados no sistema, com a sua localização.</p>
+
+        <div id="containerDaLista">
+
+            @if (!Model.Any())
+            {
+                <p>Nenhum arquivo de teste encontrado.</p>
+            }
+            else
+            {
+                @foreach (var arquivo in Model)
+                {
+                    <div class="item-lista-arquivo" style="display: flex; justify-content: space-between; align-items: center; background-color: #333; padding: 15px 20px; border-radius: 5px; margin-bottom: 10px; border-left: 5px solid #6f42c1;">
+                        <div class="item-info">
+                            <strong style="color: #ccc;">Nome:</strong> @arquivo.Nome <br>
+                            <strong style="color: #ccc;">Local:</strong> @arquivo.Localizacao <br>
+                            <span style="font-size: 0.9em; color: #aaa;">Tipo: @arquivo.Tipo</span>
+                        </div>
+                        <div class="item-link">
+                            <a href="#" class="btn-editar" style="margin-right: 10px; padding: 8px 15px; background-color: #ffc107; color: black; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 14px;">
+                                <i class="fa-solid fa-pen"></i> Editar
+                            </a>
+                            <a href="#" class="btn-detalhes" style="display: inline-block; padding: 8px 15px; background-color: #dc3545; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 14px;">
+                                <i class="fa-solid fa-trash"></i> Excluir
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+
+        </div>
+    </div>
+</div>

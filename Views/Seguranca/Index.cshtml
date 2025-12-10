@@ -1,0 +1,92 @@
+﻿@{
+    ViewData["Title"] = "Segurança e Compliance";
+}
+
+<link rel="stylesheet" href="~/css/automacao.css">
+
+<div class="painel-container-interno" style="padding: 20px;">
+
+    <h2 style="color: white; border-bottom: 2px solid #6f42c1; padding-bottom: 10px;">
+        <i class="fa-solid fa-shield-halved"></i> Segurança e Compliance
+    </h2>
+    <p style="font-size: 14px; color: #b0b0b0; margin-bottom: 30px;">
+        Monitoramento de integridade de dados, auditoria de acesso e conformidade com a LGPD.
+    </p>
+
+    <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 30px;">
+
+        <div style="flex: 1; background-color: #2a2a3a; padding: 20px; border-radius: 10px; border-left: 5px solid #00ff00;">
+            <h4 style="color: #ccc; font-size: 1rem;">Integridade do Sistema</h4>
+            <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+                <i class="fa-solid fa-check-circle" style="color: #00ff00; font-size: 2rem;"></i>
+                <span style="color: white; font-size: 1.2rem; font-weight: bold;">Protegido</span>
+            </div>
+            <p style="color: #888; font-size: 0.8rem; margin-top: 5px;">Nenhuma vulnerabilidade detectada.</p>
+        </div>
+
+        <div style="flex: 1; background-color: #2a2a3a; padding: 20px; border-radius: 10px; border-left: 5px solid #6f42c1;">
+            <h4 style="color: #ccc; font-size: 1rem;">Backup de Dados</h4>
+            <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+                <i class="fa-solid fa-database" style="color: #6f42c1; font-size: 2rem;"></i>
+                <span style="color: white; font-size: 1.2rem; font-weight: bold;">Em Dia</span>
+            </div>
+            <p style="color: #888; font-size: 0.8rem; margin-top: 5px;">Último backup: Hoje, 08:00 AM</p>
+        </div>
+
+        <div style="flex: 1; background-color: #2a2a3a; padding: 20px; border-radius: 10px; border-left: 5px solid #ffc107;">
+            <h4 style="color: #ccc; font-size: 1rem;">Status LGPD</h4>
+            <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+                <i class="fa-solid fa-file-contract" style="color: #ffc107; font-size: 2rem;"></i>
+                <span style="color: white; font-size: 1.2rem; font-weight: bold;">Conforme</span>
+            </div>
+            <p style="color: #888; font-size: 0.8rem; margin-top: 5px;">Política de privacidade ativa.</p>
+        </div>
+    </div>
+
+    <div style="background-color: #2a2a3a; padding: 25px; border-radius: 10px;">
+        <h3 style="color: white; margin-bottom: 20px; font-size: 1.2rem;">Últimas Atividades Registradas</h3>
+
+        <table class="table table-dark table-hover" style="background-color: transparent;">
+            <thead>
+                <tr style="color: #8C52E5;">
+                    <th>Data/Hora</th>
+                    <th>Usuário</th>
+                    <th>Ação</th>
+                    <th>IP</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody style="font-size: 0.9rem; color: #ddd;">
+                <tr>
+                    <td>@DateTime.Now.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>Vitor Da Silva</td>
+                    <td>Login no Sistema</td>
+                    <td>192.168.1.10</td>
+                    <td><span style="color: #00ff00;">Sucesso</span></td>
+                </tr>
+                <tr>
+                    <td>@DateTime.Now.AddMinutes(-45).ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>Admin</td>
+                    <td>Alteração de Configuração</td>
+                    <td>192.168.1.15</td>
+                    <td><span style="color: #00ff00;">Sucesso</span></td>
+                </tr>
+                <tr>
+                    <td>@DateTime.Now.AddHours(-2).ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>Sistema</td>
+                    <td>Tentativa de Acesso Bloqueada</td>
+                    <td>200.10.5.88</td>
+                    <td><span style="color: #dc3545;">Bloqueado</span></td>
+                </tr>
+                <tr>
+                    <td>@DateTime.Now.AddHours(-5).ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>Vitor Da Silva</td>
+                    <td>Cadastro de Arquivo (Contrato X)</td>
+                    <td>192.168.1.10</td>
+                    <td><span style="color: #00ff00;">Sucesso</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
