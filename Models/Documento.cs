@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace architech.Models
 {
@@ -6,17 +7,28 @@ namespace architech.Models
     {
         public int Id { get; set; }
 
+        // --- CAMPOS NOVOS (Para as Telas do Victor funcionarem) ---
+        
         [Display(Name = "Nome do Arquivo")]
-        public string? Nome { get; set; } // O Victor chamava de 'Nome', a Naninhaz de 'Titulo'
+        public string? Nome { get; set; } // O Victor usa 'Nome'
 
-        public string? Localizacao { get; set; } // Novo (do Victor)
-        public string? Tipo { get; set; }        // Novo (do Victor)
-        public string? TextoExtraido { get; set; } // Novo (IA)
+        [Display(Name = "Localização Física")]
+        public string? Localizacao { get; set; } // Onde está guardado
 
-        // Campos antigos da Naninhaz (opcionais)
+        [Display(Name = "Tipo")]
+        public string? Tipo { get; set; } // PDF, Imagem, etc.
+
+        public string? TextoExtraido { get; set; } // Para a IA
+
+        // --- CAMPOS ANTIGOS (Do Banco da Naninha) ---
+        // Mantemos para compatibilidade
+        public string? Titulo { get; set; }    
         public string? Descricao { get; set; }
-        public string? CaminhoArquivo { get; set; }
+        
+        // Se quiseres manter a categoria, deixa assim. Se der erro, pode tirar o 'required'.
         public int? CategoriaId { get; set; }
         public Categoria? Categoria { get; set; }
+        
+        public string? CaminhoArquivo { get; set; }
     }
 }

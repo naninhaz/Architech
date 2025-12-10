@@ -1,0 +1,45 @@
+@model IEnumerable<architech.Models.Sensor>
+@{ ViewData["Title"] = "Monitoramento Real"; }
+<link rel="stylesheet" href="~/css/automacao.css">
+
+<div class="painel-container-interno" style="padding: 20px;">
+    
+    <div style="display:flex; justify-content:space-between; border-bottom: 2px solid #6f42c1; padding-bottom:10px; margin-bottom:20px;">
+        <h2 style="color: white;"><i class="fa-solid fa-temperature-half"></i> Monitoramento do Acervo</h2>
+        <a asp-action="Create" class="btn-save" style="text-decoration:none; background-color:#6f42c1; padding:10px 20px; border-radius:5px; color:white;">
+            + Simular Leitura
+        </a>
+    </div>
+
+    @if (!Model.Any()) {
+        <div style="text-align:center; padding:40px; color:#888;">
+            <i class="fa-solid fa-plug-circle-xmark" style="font-size:3rem; margin-bottom:10px;"></i>
+            <p>Nenhum sensor conectado no momento.</p>
+        </div>
+    }
+
+    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+        @foreach (var sensor in Model) {
+            <div style="flex: 1; min-width: 300px; max-width: 400px; text-align: center; padding: 40px; background-color: #1e1e2d; border-radius: 8px; border: 1px solid #333; position:relative; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                
+                <a asp-action="Deletar" asp-route-id="@sensor.Id" style="position:absolute; top:15px; right:15px; color:#444; font-size:1.2rem;" title="Remover Sensor">
+                    <i class="fa-solid fa-trash"></i>
+                </a>
+
+                <h3 style="color: #aaa; margin-bottom:15px;">@sensor.NomeSala</h3>
+                
+                <h1 style="font-size: 5rem; color: @sensor.CorStatus; margin: 0; font-weight: bold;">
+                    @sensor.Temperatura.ToString("F1")
+                </h1>
+                <span style="color: @sensor.CorStatus; font-size: 2rem;">°C</span>
+                
+                <div style="margin-top: 20px; padding: 10px; background-color: rgba(255,255,255,0.05); border-radius: 5px;">
+                    <strong style="color: @sensor.CorStatus;">@sensor.Status</strong>
+                </div>
+                <p style="font-size: 0.8rem; color: #666; margin-top: 15px;">
+                    Leitura: @sensor.DataLeitura.ToString("HH:mm:ss")
+                </p>
+            </div>
+        }
+    </div>
+</div>

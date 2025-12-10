@@ -36,10 +36,11 @@
                         <a asp-controller="Arquivos" asp-action="Index"><i class="fa-solid fa-robot"></i> Automação de documentos</a>
                     </li>
 
-                    <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Monitor" ? "ativo" : "")">
-                        <a asp-controller="Monitor" asp-action="Index"><i class="fa-solid fa-temperature-half"></i> Monitoramento</a>
-                    </li>
-
+                   <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Sensores" ? "ativo" : "")">
+    <a asp-controller="Sensores" asp-action="Index">
+        <i class="fa-solid fa-temperature-half"></i> Monitoramento
+    </a>
+</li>
                     <li class="@(ViewContext.RouteData.Values["Action"]?.ToString() == "Mensagem" ? "ativo" : "")">
                         <a asp-controller="Geral" asp-action="Mensagem"><i class="fa-solid fa-message"></i> Mensagem</a>
                     </li>

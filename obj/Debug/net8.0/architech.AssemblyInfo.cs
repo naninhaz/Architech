@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("architech")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7d94b7f9d2a0aefc703cf86384c07a873b65ae10")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6d910fe3c4f81f62171606ff214fd89b08858cd0")]
 [assembly: System.Reflection.AssemblyProductAttribute("architech")]
 [assembly: System.Reflection.AssemblyTitleAttribute("architech")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
